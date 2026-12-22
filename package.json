@@ -1,12 +1,11 @@
 {
-  "name": "@tradejs/strategy-template",
-  "version": "0.0.0-development",
-  "private": true,
-  "description": "Repository template for an independently versioned TradeJS strategy package.",
+  "name": "@tradejs/strategy-flow-rotation",
+  "version": "0.1.0",
+  "description": "TradeJS long-only hourly turnover rotation with a 40 bps volatility gate.",
   "keywords": [
-    "ai",
-    "claude",
-    "codex"
+    "tradejs",
+    "bybit",
+    "strategy"
   ],
   "type": "module",
   "packageManager": "yarn@4.13.0",
@@ -14,20 +13,22 @@
     "node": "24.x"
   },
   "files": [
-    "dist"
+    "dist",
+    "launch-reports"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./launch-reports/*.json": "./launch-reports/*.json"
   },
   "sideEffects": false,
   "devDependencies": {
-    "@tradejs/core": "^3.0.1",
-    "@tradejs/strategy-kit": "^3.0.1",
-    "@tradejs/types": "^3.0.1",
+    "@tradejs/core": "^3.1.30 || >=3.1.31-beta.362 <3.1.31",
+    "@tradejs/strategy-kit": "3.0.7",
+    "@tradejs/types": "^3.1.30 || >=3.1.31-beta.362 <3.1.31",
     "prettier": "^3.6.2",
     "tsup": "^8.5.1",
     "typescript": "^5.9.2"
@@ -43,10 +44,19 @@
     "access": "public",
     "provenance": true
   },
-  "license": "UNLICENSED",
+  "license": "BUSL-1.1",
   "peerDependencies": {
-    "@tradejs/core": "^3.0.1",
-    "@tradejs/strategy-kit": "^3.0.1",
-    "@tradejs/types": "^3.0.1"
+    "@tradejs/core": "^3.1.30 || >=3.1.31-beta.362 <3.1.31",
+    "@tradejs/strategy-kit": "3.0.7",
+    "@tradejs/types": "^3.1.30 || >=3.1.31-beta.362 <3.1.31"
+  },
+  "homepage": "https://tradejs.dev",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "aleksnick (https://github.com/aleksnick)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TradeJS-Dev/TradeJS-Strategy-FlowRotation.git"
   }
 }

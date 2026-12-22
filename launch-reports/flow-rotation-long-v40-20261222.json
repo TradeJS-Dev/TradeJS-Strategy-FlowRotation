@@ -1,0 +1,25 @@
+{
+  "schema": "tradejs-launch-report/v1",
+  "strategy": "FlowRotation",
+  "candidate": "FlowRotation LONG, prior 24h M15 volatility at most 40 bps",
+  "sourceSha256": "335909aa5d99d7a7746d04110b3ef93220d70a30dd01b291dc2e12cd5772b6f5",
+  "researchRiskUsdt": 10,
+  "note": "Retrospective matched-signal simulation on Bybit USDT perpetuals. The frozen primary was 60 bps. The green 40 bps curve has only 14 trades in the previously viewed test period. Fractional sizes without exchange rounding or account contention. Prospective test at 1 USDT risk.",
+  "period": {
+    "start": 1702771200000,
+    "end": 1797379200000
+  },
+  "metrics": {
+    "trades": 37,
+    "winRatePercent": 51.35135135135135,
+    "pnl": 140.25297424784648,
+    "profitFactor": 2.8999885662132194,
+    "maxDrawdown": 19.594138583060726,
+    "maxDrawdownDurationDays": 284.625,
+    "maxLossStreak": 3
+  },
+  "chart": {
+    "caption": "FlowRotation 40 bps (green), 60 bps and matched control, 17 Dec 2023 to 16 Dec 2026 UTC",
+    "sha256": "36b8fff8ae5e0ea42a54bfafca40b499fecf7907b19956443cfe7e992eaae4ba"
+  }
+}

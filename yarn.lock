@@ -412,50 +412,50 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tradejs/core@npm:^3.0.1":
-  version: 3.1.28
-  resolution: "@tradejs/core@npm:3.1.28"
+"@tradejs/core@npm:^3.1.30 || >=3.1.31-beta.362 <3.1.31":
+  version: 3.1.31-beta.362
+  resolution: "@tradejs/core@npm:3.1.31-beta.362"
   dependencies:
-    "@tradejs/types": "npm:^3.1.28"
+    "@tradejs/types": "npm:^3.1.31-beta.362"
     date-fns: "npm:^3.6.0"
     fast-technical-indicators: "npm:^1.1.4"
     klinecharts: "npm:10.0.0-alpha9"
     lodash: "npm:^4.18.1"
-  checksum: 10c0/4aa626871f92becb3ca2d473211d448bd053303fb5ae7a4733c10da3a753babc86954950376cf3f84cd5b3ddf7ba9542d00bf7c6aee81ded670c321fbb0f9dad
+  checksum: 10c0/df72eb809a4b18eb4f488c06cfb6acb2aaf06bd1f5b4b172171b3993112dd56d6c4d828cc11fdaa7b3db12db6f4a0d8c589ab762354bbc990039175f8e017069
   languageName: node
   linkType: hard
 
-"@tradejs/strategy-kit@npm:^3.0.1":
-  version: 3.0.6
-  resolution: "@tradejs/strategy-kit@npm:3.0.6"
-  peerDependencies:
-    "@tradejs/core": ^3.0.1
-    "@tradejs/types": ^3.0.1
-  checksum: 10c0/8103071826157d0ce6f4ddd0738a19eeec6b0390163c7dfbcc8074be670241452410ee0c42e3a1bc9af23bd5b5dc0d0831ba96c01aafec5ddce49e499babfd47
-  languageName: node
-  linkType: hard
-
-"@tradejs/strategy-template@workspace:.":
+"@tradejs/strategy-flow-rotation@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@tradejs/strategy-template@workspace:."
+  resolution: "@tradejs/strategy-flow-rotation@workspace:."
   dependencies:
-    "@tradejs/core": "npm:^3.0.1"
-    "@tradejs/strategy-kit": "npm:^3.0.1"
-    "@tradejs/types": "npm:^3.0.1"
+    "@tradejs/core": "npm:^3.1.30 || >=3.1.31-beta.362 <3.1.31"
+    "@tradejs/strategy-kit": "npm:3.0.7"
+    "@tradejs/types": "npm:^3.1.30 || >=3.1.31-beta.362 <3.1.31"
     prettier: "npm:^3.6.2"
     tsup: "npm:^8.5.1"
     typescript: "npm:^5.9.2"
   peerDependencies:
-    "@tradejs/core": ^3.0.1
-    "@tradejs/strategy-kit": ^3.0.1
-    "@tradejs/types": ^3.0.1
+    "@tradejs/core": ^3.1.30 || >=3.1.31-beta.362 <3.1.31
+    "@tradejs/strategy-kit": 3.0.7
+    "@tradejs/types": ^3.1.30 || >=3.1.31-beta.362 <3.1.31
   languageName: unknown
   linkType: soft
 
-"@tradejs/types@npm:^3.0.1, @tradejs/types@npm:^3.1.28":
-  version: 3.1.28
-  resolution: "@tradejs/types@npm:3.1.28"
-  checksum: 10c0/e350c8355e87eff29b05ed5b09a4d68f338bd5f4ee608aa7019ec39c4769a1b3276d871e4cc8ab85bdc21886b75b78169597b0c083cbdfa5b2c55c66d0deceb1
+"@tradejs/strategy-kit@npm:3.0.7":
+  version: 3.0.7
+  resolution: "@tradejs/strategy-kit@npm:3.0.7"
+  peerDependencies:
+    "@tradejs/core": ^3.0.1 || ^3.1.29-beta.281
+    "@tradejs/types": ^3.0.1 || ^3.1.29-beta.281
+  checksum: 10c0/11b7a4dbd3f860d3509409e7c6bf7c237cef769fc02e5fa2ab9069fdad523efc4e86af1986ab147b4670dca244b3df0748c46ca439f8d05aa225777d6525c989
+  languageName: node
+  linkType: hard
+
+"@tradejs/types@npm:^3.1.30 || >=3.1.31-beta.362 <3.1.31, @tradejs/types@npm:^3.1.31-beta.362":
+  version: 3.1.31-beta.362
+  resolution: "@tradejs/types@npm:3.1.31-beta.362"
+  checksum: 10c0/7c04d7c0ca3bc773d0457cfb4649263c696e1b551356feda9c60198cc681f0d9897b53289052071fc26cf2a44fc67386a68b0164e4fc48fc60b82211403c5cea
   languageName: node
   linkType: hard
 

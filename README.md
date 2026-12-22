@@ -1,38 +1,23 @@
-# TradeJS Strategy Template
+# FlowRotation
 
-Repository template for one independently versioned TradeJS strategy package.
-The package exports `strategyEntries`, which can be registered from
-`tradejs.config.ts`.
+FlowRotation screens Bybit crypto perpetuals settled in USDT once per UTC hour. Trading requires the TradeJS closed-market selector on the 15-minute interval (framework 3.1.31-beta.362 or a compatible later release). Older hosts can load the package but cannot supply an entry. An isolated symbol has insufficient data to produce an entry.
 
-The checked-in example is intentionally non-publishable. Before the first
-release:
+## Selection
 
-1. Replace the package name, description, strategy name, and defaults.
-2. Choose the correct license and add its license file.
-3. Set `private` to `false`.
-4. Keep `strategyEntries` as the stable public plugin export.
-5. Define strict config defaults and keep the generated `parseConfig` contract
-   test green.
-6. Configure the npm trusted publisher for the concrete GitHub repository.
+- Require 117 consecutive closed candles per instrument and at least 100 eligible instruments, including BTCUSDT.
+- Compare mean turnover over the last four candles with the preceding four. The previous hour must be in the bottom 60% of the cross-section, the latest hour in the top 10%.
+- Require an hourly return strictly between 40 and 180 basis points, a positive four-hour return and a rising final candle with turnover above the previous 96-candle mean.
+- Require a non-triggering peer in the same turnover and volatility ranges. Break ties with the frozen SHA-256 ranking. Both the instrument episode and the selected market slot last four hours, including rejected selections.
+- Only allow a LONG if the population standard deviation of the preceding 96 candle returns is at most 40 basis points. The signal candle is excluded.
 
-For the standard case, one repository publishes one strategy package. A grouped
-repository may export more than one entry only when the architecture catalog
-records an explicit exception, as it does for TrendLine and ReverseTrendLine.
+The engine reconstructs the recent selection sequence from bounded candle history on each hourly decision. Incomplete market history or unresolved timing suppresses entry. The strategy never retries a lower-ranked signal after a rejection.
 
-## Development
+## Execution
 
-```bash
-yarn install --immutable
-yarn checks
-```
+The managed TradeJS runtime owns order submission. The strategy requests a stop distance of 2% of the decision price, reanchored on fill. Position sizing includes a 0.1% fee reserve on each side. The default risk request is 1 USDT. There is no profit target. The strategy exits a remaining long four hours after the decision. An existing strategy position suppresses new entries.
 
-CI and release callers are deliberately thin. The implementation is owned by
-`TradeJS-Workflows` and pinned through its stable `v1` ref. Concrete package
-repositories publish a verified beta for relevant pushes and promote only the
-current verified beta to stable `latest` through the weekly automation.
+[Historical report](launch-reports/flow-rotation-long-v40-20261222.json) · [Comparison chart](launch-reports/flow-rotation-long-v40-20261222.png)
 
-Keywords: ai, claude, codex.
+The green line was selected retrospectively. Its simulation used fractional orders at a 10 USDT risk request. The 14 trades in the previously inspected test period provide limited evidence. Execution on a shared account is subject to instrument rounding, order admission and actual fills.
 
-## Runtime host contract
-
-All `@tradejs/*` runtime packages are peer dependencies. The consuming TradeJS Project owns their exact installed versions and package manifest, so this package never loads a hidden nested engine, types package, indicator package, or Strategy Kit. Repository builds use matching dev dependencies only.
+Run `yarn checks` with Node.js 24 and Yarn 4.
