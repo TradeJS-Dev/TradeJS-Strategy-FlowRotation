@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/strategy-flow-rotation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TradeJS long-only hourly turnover rotation with a 40 bps volatility gate.",
   "keywords": [
     "tradejs",
