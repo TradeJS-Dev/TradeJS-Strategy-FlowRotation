@@ -2,6 +2,14 @@
 
 FlowRotation screens Bybit crypto perpetuals settled in USDT once per UTC hour. Trading requires the TradeJS closed-market selector on the 15-minute interval (framework 3.1.31-beta.362 or a compatible later release). Older hosts can load the package but cannot supply an entry. An isolated symbol has insufficient data to produce an entry.
 
+> **[Trading risks](https://docs.tradejs.dev/introduction/trading-risks)**
+>
+> Strategy signals and settings do not constitute investment advice.
+> Backtests simulate trades on historical data and cannot guarantee future returns.
+> You can lose your entire trading capital. Leverage magnifies losses.
+> Software errors and connection or exchange failures can disrupt automated orders.
+> You are responsible for your settings, risk limits and trading decisions.
+
 ## Selection
 
 - Require 117 consecutive closed candles per instrument and at least 100 eligible instruments, including BTCUSDT.
